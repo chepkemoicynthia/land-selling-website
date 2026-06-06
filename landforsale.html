@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Land For Sale - TRA:SHA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h2>TRA:SHA</h2>
+                <span>Commercial Agencies</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="landforsale.html">Land For Sale</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Explore <span>Available Plots</span></h2>
+            <p>Browse our current land listings and find the right location for your next investment.</p>
+            <button onclick="location.href='contact.html'">Request Details</button>
+        </div>
+    </section>
+
+    <section class="featured">
+        <p class="small-title">LAND FOR SALE</p>
+        <h2>Current Listings</h2>
+        <div class="cards">
+            <div class="card">
+                <div class="card-body">
+                    <h3>Kitengela Plains</h3>
+                    <p><i class="fas fa-location-dot"></i> Kitengela, Kajiado</p>
+                    <p>1/8 Acre</p>
+                    <h4>KSh 650,000</h4>
+                    <button>View Details</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <h3>Joska Prime Plots</h3>
+                    <p><i class="fas fa-location-dot"></i> Joska, Machakos</p>
+                    <p>1/8 Acre</p>
+                    <h4>KSh 450,000</h4>
+                    <button>View Details</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <h3>Ruiru Greens</h3>
+                    <p><i class="fas fa-location-dot"></i> Ruiru, Kiambu</p>
+                    <p>1/8 Acre</p>
+                    <h4>KSh 550,000</h4>
+                    <button>View Details</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <h3>Malaa View Estate</h3>
+                    <p><i class="fas fa-location-dot"></i> Malaa, Machakos</p>
+                    <p>1/4 Acre</p>
+                    <h4>KSh 850,000</h4>
+                    <button>View Details</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const signedIn = sessionStorage.getItem('signedIn') === 'true';
+        if (signedIn) {
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                const href = link.getAttribute('href');
+                if (href === 'signin.html' || href === 'signup.html') {
+                    link.parentElement.style.display = 'none';
+                }
+            });
+            const navList = document.querySelector('.nav-links');
+            if (!document.getElementById('logout-link')) {
+                const logoutItem = document.createElement('li');
+                logoutItem.innerHTML = '<a href="#" id="logout-link">Logout</a>';
+                navList.appendChild(logoutItem);
+                document.getElementById('logout-link').addEventListener('click', event => {
+                    event.preventDefault();
+                    if (confirm('Are you sure you want to log out?')) {
+                        sessionStorage.removeItem('signedIn');
+                        window.location.href = 'index.html';
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+</html>

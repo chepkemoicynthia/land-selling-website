@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Land Selling Website</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h2>TRA:SHA</h2>
+                <span>Commercial Agencies</span>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="landforsale.html">Land For Sale</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+
+
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Find Your <span>Perfect Land</span></h2>
+
+            <p>
+                We offer genuine, affordable and well-located
+                plots for your future. Invest today and secure
+                your tomorrow.
+            </p>
+
+            <button onclick="location.href='#featured'">View Available Lands</button>
+            <div class="hero-actions" id="hero-actions">
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Section -->
+    <section class="featured" id="featured">
+        <p class="small-title">FEATURED LANDS</p>
+        <h2>Available Plots</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="card-body">
+                    <h3>Kitengela Plains</h3>
+                    <p><i class="fas fa-location-dot"></i> Kitengela, Kajiado</p>
+                    <p>1/8 Acre</p>
+                    <h4>KSh 650,000</h4>
+                    <button>View Details</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <h3>Joska Prime Plots</h3>
+                    <p><i class="fas fa-location-dot"></i> Joska, Machakos</p>
+                    <p>1/8 Acre</p>
+                    <h4>KSh 450,000</h4>
+                    <button>View Details</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <h3>Ruiru Greens</h3>
+                    <p><i class="fas fa-location-dot"></i> Ruiru, Kiambu</p>
+                    <p>1/8 Acre</p>
+                    <h4>KSh 550,000</h4>
+                    <button>View Details</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <h3>Malaa View Estate</h3>
+                    <p><i class="fas fa-location-dot"></i> Malaa, Machakos</p>
+                    <p>1/4 Acre</p>
+                    <h4>KSh 850,000</h4>
+                    <button>View Details</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+
+        <div class="feature-box">
+            <i class="fas fa-shield-alt"></i>
+            <h3>Genuine Titles</h3>
+            <p>All our lands have genuine documents.</p>
+        </div>
+
+        <div class="feature-box">
+            <i class="fas fa-location-dot"></i>
+            <h3>Prime Locations</h3>
+            <p>Located in growing areas.</p>
+        </div>
+
+        <div class="feature-box">
+            <i class="fas fa-handshake"></i>
+            <h3>Affordable Prices</h3>
+            <p>Best prices for genuine land.</p>
+        </div>
+
+        <div class="feature-box">
+            <i class="fas fa-headset"></i>
+            <h3>Customer Support</h3>
+            <p>We are here to help you.</p>
+        </div>
+
+    </section>
+
+    <script>
+        const signedIn = sessionStorage.getItem('signedIn') === 'true';
+        if (signedIn) {
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                const href = link.getAttribute('href');
+                if (href === 'signin.html' || href === 'signup.html') {
+                    link.parentElement.style.display = 'none';
+                }
+            });
+            const navList = document.querySelector('.nav-links');
+            if (!document.getElementById('logout-link')) {
+                const logoutItem = document.createElement('li');
+                logoutItem.innerHTML = '<a href="#" id="logout-link">Logout</a>';
+                navList.appendChild(logoutItem);
+                document.getElementById('logout-link').addEventListener('click', event => {
+                    event.preventDefault();
+                    const confirmed = confirm('Are you sure you want to log out?');
+                    if (!confirmed) return;
+                    sessionStorage.removeItem('signedIn');
+                    window.location.reload();
+                });
+            }
+            const heroActions = document.getElementById('hero-actions');
+            if (heroActions) heroActions.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
